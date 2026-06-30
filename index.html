@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektronik Haberleşmede Kişisel Veri & Gizlilik Testi — YNT.072</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A3A;--ink-soft:#566576;--mist:#E7EAEE;--paper:#FFFFFF;--line:#D4DAE1;
+    --brand:#3E5C8A;--brand-deep:#2A3F63;
+    --correct:#1F7A57;--correct-bg:#E4F1EB;--wrong:#B23A2E;--wrong-bg:#F6E4E1;
+    --amber:#C98A00;--amber-bg:#F7EDD6;
+    --shadow:0 1px 2px rgba(27,42,58,.06), 0 8px 28px rgba(27,42,58,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--mist);
+    background-image:radial-gradient(circle at 1px 1px, rgba(27,42,58,.05) 1px, transparent 0);
+    background-size:22px 22px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding:28px 18px 64px;min-height:100vh;
+  }
+  .wrap{max-width:740px;margin:0 auto}
+  .stamp{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-deep)}
+
+  header{margin-bottom:22px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--brand)}
+  h1{font-family:"Newsreader",serif;font-weight:500;font-size:33px;line-height:1.1;letter-spacing:-.01em;margin-bottom:8px}
+  h1 em{font-style:italic;color:var(--brand-deep)}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:60ch}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px 26px 22px}
+
+  .start .doc{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:16px;background:#FAFBFC;margin:20px 0 22px}
+  .start .doc .code{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:#fff;background:var(--brand-deep);border-radius:6px;padding:6px 9px;white-space:nowrap;flex-shrink:0}
+  .start .doc .meta strong{display:block;font-weight:600;font-size:14.5px;margin-bottom:3px;line-height:1.3}
+  .start .doc .meta span{color:var(--ink-soft);font-size:13px}
+  .start .lead{font-size:14px;color:var(--ink-soft);margin-bottom:20px}
+  .start .lead b{color:var(--ink);font-weight:600}
+
+  .btn{font:inherit;font-weight:600;font-size:15px;cursor:pointer;border:none;border-radius:10px;padding:14px 22px;background:var(--brand-deep);color:#fff;transition:.15s;width:100%;letter-spacing:.01em}
+  .btn:hover{background:#1F3050}
+  .btn.ghost{background:transparent;color:var(--brand-deep);border:1.5px solid var(--line)}
+  .btn.ghost:hover{background:#F4F6FA;border-color:var(--brand)}
+
+  .progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .ptrack{height:6px;background:var(--mist);border-radius:99px;overflow:hidden;flex:1;margin-right:16px}
+  .pfill{height:100%;background:var(--brand);border-radius:99px;transition:width .35s ease}
+  .pcount{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+
+  .q-source{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;border-radius:7px;padding:5px 10px;border:1px solid var(--line);background:#EFF2F7}
+  .q-source .code{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--brand-deep)}
+  .q-source .art{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft)}
+  .q-text{font-size:18px;font-weight:600;line-height:1.4;margin-bottom:20px;letter-spacing:-.005em}
+
+  .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .opt{text-align:left;font:inherit;font-size:15px;cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:14px 15px;color:var(--ink);transition:.13s;display:flex;gap:13px;align-items:flex-start;position:relative}
+  .opt:hover:not(:disabled){border-color:var(--brand);background:#F5F8FC}
+  .opt .key{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;width:24px;height:24px;border-radius:6px;background:var(--mist);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.13s}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--correct);background:var(--correct-bg)}
+  .opt.correct .key{background:var(--correct);color:#fff}
+  .opt.wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+  .opt.wrong .key{background:var(--wrong);color:#fff}
+  .opt .mark{margin-left:auto;font-weight:700;font-size:14px;flex-shrink:0}
+  .opt.correct .mark{color:var(--correct)} .opt.wrong .mark{color:var(--wrong)}
+
+  .explain{border-left:3px solid var(--brand);background:#F2F5F9;border-radius:0 9px 9px 0;padding:13px 16px;font-size:14px;color:var(--ink);margin-bottom:20px;animation:fade .25s ease}
+  .explain.miss{border-left-color:var(--amber);background:var(--amber-bg)}
+  .explain b{font-weight:600}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .nav{display:flex;gap:11px}
+  .nav .btn{width:auto;flex:1}
+
+  .result{text-align:center}
+  .score-ring{width:150px;height:150px;margin:8px auto 18px;position:relative}
+  .score-ring svg{transform:rotate(-90deg)}
+  .score-ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .score-ring .pct b{font-family:"Newsreader",serif;font-weight:500;font-size:42px;line-height:1}
+  .score-ring .pct span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.06em;margin-top:3px}
+  .verdict{font-family:"Newsreader",serif;font-size:22px;font-weight:500;margin-bottom:6px}
+  .result .line{color:var(--ink-soft);font-size:14.5px;margin-bottom:24px}
+  .nav-result{display:flex;gap:11px;margin-bottom:4px}
+  .nav-result .btn{width:auto;flex:1}
+
+  .review{margin-top:18px;text-align:left;display:none}
+  .review.open{display:block}
+  .rv-item{border-top:1px solid var(--line);padding:14px 0}
+  .rv-item:first-child{border-top:none}
+  .rv-q{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;gap:9px;align-items:flex-start}
+  .rv-q .ic{flex-shrink:0;font-weight:700}
+  .rv-q .ic.ok{color:var(--correct)} .rv-q .ic.no{color:var(--wrong)}
+  .rv-a{font-size:13px;color:var(--ink-soft);margin-left:20px}
+  .rv-a .good{color:var(--correct);font-weight:600}
+
+  footer{text-align:center;margin-top:26px;font-size:12px;color:var(--ink-soft);line-height:1.7}
+  footer .stamp{display:block;margin-bottom:5px;color:var(--ink-soft);font-size:10.5px;letter-spacing:.04em}
+
+  @media(max-width:560px){
+    body{padding:20px 12px 48px} h1{font-size:25px} .card{padding:20px 18px}
+    .q-text{font-size:16.5px} .nav,.nav-result{flex-direction:column-reverse}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>BTK · Elektronik Haberleşme Sektörü · Kişisel Veri &amp; Gizlilik</div>
+    <h1>Kişisel Veri &amp; Gizlilik <em>Testi</em></h1>
+    <p class="sub">Elektronik Haberleşme Sektöründe Kişisel Verilerin İşlenmesi ve Gizliliğin Korunmasına İlişkin Yönetmelik üzerine çoktan seçmeli değerlendirme.</p>
+  </header>
+
+  <div id="app"></div>
+
+  <footer>
+    <span class="stamp">YNT.072 · Resmî Gazete 04.12.2020 / 31324</span>
+    Çalışma amaçlı hazırlanmıştır. Bağlayıcı metin yürürlükteki resmî dokümandır.
+  </footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  { art:"md. 3",
+    q:"Bu Yönetmelik hangi kanuna dayanılarak hazırlanmıştır?",
+    opts:["6698 Sayılı Kişisel Verilerin Korunması Kanunu","5809 Sayılı Elektronik Haberleşme Kanunu","6102 Sayılı Türk Ticaret Kanunu","7201 Sayılı Tebligat Kanunu"], a:1,
+    why:"Yönetmelik, 5809 sayılı Elektronik Haberleşme Kanunu'nun 4, 6, 12, 49, 51 ve 60. maddelerine dayanılarak hazırlanmıştır. (KVKK ise güvenlik yükümlülüklerinde atıf yapılan kanundur.)" },
+  { art:"md. 4",
+    q:"Yönetmelikteki \"Veri\" üst kavramı hangi üç türü kapsar?",
+    opts:["Kimlik, iletişim, fatura verisi","Kişisel veri, trafik verisi, konum verisi","Açık veri, gizli veri, kamu verisi","Abone, kullanıcı, işletmeci verisi"], a:1,
+    why:"\"Veri\"; kişisel veri, trafik verisi veya konum verisini ifade eden üst kavramdır." },
+  { art:"md. 4",
+    q:"\"Trafik verisi\" nasıl tanımlanır?",
+    opts:["Cihazın coğrafi konumunu belirleyen veri","Haberleşmenin iletimi veya faturalandırılması amacıyla işlenen veri","Kimliği belirlenebilir kişiye ilişkin her türlü bilgi","Acil çağrılara ilişkin kayıt"], a:1,
+    why:"Trafik verisi, bir şebekede haberleşmenin iletimi veya faturalandırılması amacıyla işlenen her türlü veridir. Konum verisi ise cihazın coğrafi konumunu belirler." },
+  { art:"md. 5/2",
+    q:"Trafik ve konum verilerinin yurt dışına çıkarılmasına ilişkin esas nedir?",
+    opts:["Açık rıza ile çıkarılabilir","Milli güvenlik gerekçesiyle yurt dışına çıkarılmaması esastır","Kurum izniyle serbesttir","Yalnızca AB ülkelerine çıkarılabilir"], a:1,
+    why:"Milli güvenlik gerekçesiyle trafik ve konum verilerinin yurt dışına çıkarılmaması esastır." },
+  { art:"md. 6/4",
+    q:"İşletmeciler, kişisel verilere ve ilişkili sistemlere yapılan erişim işlem kayıtlarını kaç yıl saklamakla yükümlüdür?",
+    opts:["1 yıl","2 yıl","5 yıl","10 yıl"], a:1,
+    why:"Erişimlere ilişkin işlem kayıtları 2 yıl saklanır. (Bu, hukuki delil saklamadan farklı, sektörel veri koruması amaçlı bir süredir.)" },
+  { art:"md. 7/2",
+    q:"Kişisel veri ihlali olması durumunda işletmeci kime bildirimde bulunur?",
+    opts:["Sadece BTK'ya","Sadece ilgili aboneye","Kuruma (BTK), Kişisel Verileri Koruma Kurumuna ve ilgili abonelere/kullanıcılara","Sadece Kişisel Verileri Koruma Kurumuna"], a:2,
+    why:"İhlal durumunda 6698 sayılı Kanun çerçevesinde hem Kuruma, hem KVK Kurumuna, hem de ilgili abone/kullanıcılara en kısa sürede bildirim yapılır." },
+  { art:"md. 8/a",
+    q:"Açık rıza beyanına ilişkin aşağıdakilerden hangisi doğrudur?",
+    opts:["Genel ve kapsamlı rıza geçerlidir","İşlem sonrasında alınabilir","Belirli bir konuya ilişkin ve ilgili işlem öncesinde alınır","Sözlü olarak yeterlidir"], a:2,
+    why:"Açık rıza belirli bir konuya ilişkin ve işlem öncesinde alınır; genel nitelikteki, işlemle sınırlı olmayan rızalar geçersizdir." },
+  { art:"md. 8/b",
+    q:"Açık rıza ve abonelik ilişkisi konusunda hangisi doğrudur?",
+    opts:["Abonelik, açık rıza verme ön şartına bağlanabilir","Temel hizmet sunumu açık rıza ön şartına bağlanamaz; ancak ek fayda (hediye dakika/SMS/veri) karşılığı rıza istenebilir","Açık rıza olmadan hiçbir hizmet verilemez","Açık rıza yalnızca ücretli hizmetlerde gerekir"], a:1,
+    why:"Abonelik tesisi ve temel hizmetler rıza ön şartına bağlanamaz; fakat hediye dakika, SMS, veri gibi ek fayda karşılığında açık rıza talep edilebilir." },
+  { art:"md. 8/c",
+    q:"Açık rıza bilgilendirmesi yazılı yapılıyorsa yazı en az kaç punto ile hazırlanır?",
+    opts:["8 punto","10 punto","12 punto","14 punto"], a:2,
+    why:"Yazılı bilgilendirme en az on iki (12) punto ile hazırlanır." },
+  { art:"md. 8/ç",
+    q:"Açık rıza irade beyanı (evet/onay/kabul) ile ilgili kural nedir?",
+    opts:["Sözleşme kabulü ile birleştirilebilir","Pazarlama onayı ile birlikte alınabilir","Duruma özgü olmalı; sözleşme kabulü veya pazarlama onayı gibi beyanlarla birleştirilemez","Tek bir genel onayla tüm işlemleri kapsar"], a:2,
+    why:"İrade beyanı rıza alınan duruma özgü olmalı; sözleşme/hizmet kabulü veya pazarlama onayı gibi beyanlarla birleştirilemez." },
+  { art:"md. 8/e",
+    q:"Trafik/konum verisi üçüncü tarafa yurt dışına aktarılacaksa bilgilendirmede ayrıca ne yer alır?",
+    opts:["Sadece aktarma amacı","Verinin aktarılacağı ülkenin adı","Sadece tarafın adı","Hiçbir ek bilgi gerekmez"], a:1,
+    why:"Üçüncü tarafa aktarımda kapsam, tarafın adı-adresi, amaç-süre; taraf yurt dışındaysa ayrıca verinin aktarılacağı ülkenin adı bildirilerek ayrıca açık rıza alınır." },
+  { art:"md. 10/4",
+    q:"Arayan numaranın gizlenmesi imkânı hangi durumda geçerli değildir?",
+    opts:["Uluslararası aramalarda","Acil yardım çağrılarında","Kurumsal hatlarda","Gece aramalarında"], a:1,
+    why:"Arayan numaranın gizlenmesi imkânı acil yardım çağrıları için geçerli değildir." },
+  { art:"md. 10/1",
+    q:"İşletmeci, arayana numarasını gizleme imkânını nasıl sağlamalıdır?",
+    opts:["Ücretli ve onaylı şekilde","Basit bir yöntemle ve ücretsiz olarak","Yalnızca yazılı talep üzerine","Yıllık abonelikle"], a:1,
+    why:"Numara gizleme ve gösterimi engelleme imkânları basit bir yöntemle ve ücretsiz olarak sağlanır." },
+  { art:"md. 11",
+    q:"Üçüncü kişilerden gelen otomatik çağrı yönlendirmeleri için işletmecinin yükümlülüğü nedir?",
+    opts:["Hiçbir imkân sunmak zorunda değildir","Ücretsiz ve basit yöntemlerle durdurma imkânı tanır","Yalnızca ücretli durdurma sunar","Sadece kurumsal abonelere sunar"], a:1,
+    why:"İşletmeci, gelen otomatik yönlendirmeleri ücretsiz ve basit yöntemlerle durdurma imkânı tanır; ücretli yönlendirmede onay alınır." },
+  { art:"md. 13/1",
+    q:"Abone/kullanıcı, verisinin işlenmesine verdiği açık rızayı nasıl geri alabilir?",
+    opts:["Yalnızca yazılı dilekçeyle ve ücretli","Her zaman ücretsiz, aynı ya da daha basit bir yöntemle","Yılda yalnızca bir kez","Abonelik bitiminde otomatik olarak"], a:1,
+    why:"Açık rıza her zaman ücretsiz olarak, verildiği yöntemle ya da daha basit bir yöntemle geri alınabilir; geri alınınca işleme derhal durdurulur." },
+  { art:"md. 13/2",
+    q:"İşletmeci, alınan açık rızalar kapsamında veri işlendiğine dair bilgilendirmeyi ne zaman yapar ve yapmazsa ne olur?",
+    opts:["Her ay; yapmazsa ceza ödenir","Her yılın üçüncü çeyreğinde; yapmazsa o işleme bilgilendirme yapılana kadar durur","İki yılda bir; yapmazsa rıza geçersiz olur","Talep halinde; yapmazsa bir şey olmaz"], a:1,
+    why:"Her yılın üçüncü çeyreğinde (mobilde asgari SMS) bilgilendirme yapılır; yapılmazsa o açık rızaya dayalı veri işleme, bilgilendirme yapılana kadar durdurulur." },
+  { art:"md. 13/4",
+    q:"Aboneliğin sona ermesi açık rızaları nasıl etkiler?",
+    opts:["Rızalar aynen devam eder","Abonenin aksi talebi yoksa tüm açık rızalar geri alınmış sayılır","Yalnızca yazılı rızalar iptal olur","Hiçbir etkisi yoktur"], a:1,
+    why:"Aboneliğin sonlanmasıyla, abonenin aksi talebi olmaması halinde daha önce verilen tüm açık rızalar geri alınmış sayılır." },
+  { art:"md. 13/6",
+    q:"Bilgilendirme, açık rıza ve onaya ilişkin ispat sorumluluğu kimdedir?",
+    opts:["Aboneye/kullanıcıya","İşletmeciye","Kuruma","KVK Kurumuna"], a:1,
+    why:"Bu Yönetmelik kapsamındaki bilgilendirme, açık rıza, talep ve onaya ilişkin ispat sorumluluğu işletmeciye aittir." },
+  { art:"GEÇİCİ md. 1",
+    q:"Abonelik sona ermesine rağmen açık rıza olmaksızın işlenmeye devam eden veriler için geçiş kuralı nedir?",
+    opts:["Hemen silinir","Yönetmeliğin yürürlüğünü izleyen 1 ay içinde durdurulur","6 ay içinde durdurulur","Durdurulmasına gerek yoktur"], a:1,
+    why:"Bu işlem, ilgili mevzuattaki yükümlülükler saklı kalmak üzere, Yönetmeliğin yürürlüğe girdiği tarihi izleyen bir ay içinde durdurulur." },
+  { art:"md. 18 / 19",
+    q:"Yönetmelik ne zaman yürürlüğe girer ve kim yürütür?",
+    opts:["Yayımı tarihinde / Genel Müdür","Yayımdan 6 ay sonra / BTK Kurul Başkanı","Yayımdan 1 yıl sonra / Bakan","Hemen / Cumhurbaşkanı"], a:1,
+    why:"Yönetmelik yayımı tarihinden altı ay sonra yürürlüğe girer ve hükümlerini BTK Kurul Başkanı yürütür." }
+];
+
+const VERDICTS = [
+  {min:90, t:"Mükemmel", d:"Yönetmeliğe hâkimsin."},
+  {min:75, t:"Çok iyi", d:"Sağlam hâkimiyet; birkaç ayrıntı kaldı."},
+  {min:55, t:"İyi", d:"Temel oturmuş; yanlış maddeleri gözden geçir."},
+  {min:0,  t:"Tekrar zamanı", d:"Yanlışları inceleyip metne dönmek faydalı olur."}
+];
+
+const app = document.getElementById('app');
+let pool = [], idx = 0, answers = [];
+function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x}
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="card start">
+      <div class="doc">
+        <span class="code">YNT.072</span>
+        <span class="meta">
+          <strong>Elektronik Haberleşme Sektöründe Kişisel Verilerin İşlenmesi ve Gizliliğin Korunmasına İlişkin Yönetmelik</strong>
+          <span>BTK · Resmî Gazete 04.12.2020 / 31324 · Yürürlük: yayımdan 6 ay sonra</span>
+        </span>
+      </div>
+      <p class="lead">Bu test <b>${QUESTIONS.length} soru</b> içerir; işleme ilkeleri, güvenlik ve saklama, ihlal bildirimi, açık rıza şartları, numara gizleme ve abone haklarını kapsar. Sorular her seferinde karışık sırada gelir.</p>
+      <button class="btn" id="startBtn">Teste başla</button>
+    </div>`;
+  app.querySelector('#startBtn').onclick=start;
+}
+
+function start(){ pool=shuffle(QUESTIONS); idx=0; answers=[]; renderQ(); }
+
+function renderQ(){
+  const q=pool[idx]; const pct=Math.round(idx/pool.length*100);
+  app.innerHTML = `
+    <div class="card">
+      <div class="progress-row">
+        <div class="ptrack"><div class="pfill" style="width:${pct}%"></div></div>
+        <div class="pcount">${String(idx+1).padStart(2,'0')} / ${String(pool.length).padStart(2,'0')}</div>
+      </div>
+      <div class="q-source"><span class="code">YNT.072</span><span class="art">${q.art}</span></div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts" id="opts"></div>
+      <div id="feedback"></div>
+    </div>`;
+  const optsEl=app.querySelector('#opts'); const keys=['A','B','C','D','E'];
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button'); btn.className='opt';
+    btn.innerHTML=`<span class="key">${keys[i]}</span><span class="lbl">${o}</span>`;
+    btn.onclick=()=>choose(i); optsEl.appendChild(btn);
+  });
+}
+
+function choose(pick){
+  const q=pool[idx]; answers[idx]=pick; const keys=['A','B','C','D','E'];
+  app.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a){b.classList.add('correct');b.insertAdjacentHTML('beforeend','<span class="mark">Doğru</span>');}
+    else if(i===pick){b.classList.add('wrong');b.insertAdjacentHTML('beforeend','<span class="mark">✕</span>');}
+  });
+  const ok=pick===q.a;
+  const fb=app.querySelector('#feedback');
+  fb.innerHTML=`
+    <div class="explain ${ok?'':'miss'}"><b>${ok?'Doğru.':'Doğru cevap: '+keys[q.a]+'.'}</b> ${q.why}</div>
+    <div class="nav"><button class="btn" id="nextBtn">${idx+1<pool.length?'Sonraki soru':'Sonuçları gör'}</button></div>`;
+  fb.querySelector('#nextBtn').onclick=()=>{
+    if(idx+1<pool.length){idx++;renderQ();} else renderResult();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+}
+
+function renderResult(){
+  const total=pool.length;
+  const correct=answers.reduce((s,a,i)=>s+(a===pool[i].a?1:0),0);
+  const pct=Math.round(correct/total*100);
+  const v=VERDICTS.find(x=>pct>=x.min);
+  const circ=2*Math.PI*64, off=circ*(1-pct/100); const keys=['A','B','C','D','E'];
+  const reviewHtml=pool.map((q,i)=>{
+    const ok=answers[i]===q.a;
+    return `<div class="rv-item">
+      <div class="rv-q"><span class="ic ${ok?'ok':'no'}">${ok?'✓':'✕'}</span><span>${q.q} <span style="color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;font-size:11px">(${q.art})</span></span></div>
+      ${ok?'':`<div class="rv-a">Senin cevabın: ${keys[answers[i]]} · <span class="good">Doğru: ${keys[q.a]} — ${q.opts[q.a]}</span></div>`}
+    </div>`;
+  }).join('');
+  app.innerHTML=`
+    <div class="card result">
+      <div class="score-ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="64" fill="none" stroke="var(--mist)" stroke-width="11"/>
+          <circle cx="75" cy="75" r="64" fill="none" stroke="var(--brand)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="ring"/>
+        </svg>
+        <div class="pct"><b>${pct}<span style="font-size:22px">%</span></b><span>${correct}/${total} DOĞRU</span></div>
+      </div>
+      <div class="verdict">${v.t}</div>
+      <div class="line">${v.d}</div>
+      <div class="nav-result">
+        <button class="btn ghost" id="reviewBtn">Yanlışları gör</button>
+        <button class="btn" id="againBtn">Yeniden başla</button>
+      </div>
+      <div class="review" id="review">${reviewHtml}</div>
+    </div>`;
+  requestAnimationFrame(()=>{const r=app.querySelector('#ring');if(r){r.style.transition='stroke-dashoffset 1s ease';r.style.strokeDashoffset=off;}});
+  app.querySelector('#againBtn').onclick=renderStart;
+  app.querySelector('#reviewBtn').onclick=(e)=>{
+    const rv=app.querySelector('#review'); rv.classList.toggle('open');
+    e.target.textContent=rv.classList.contains('open')?'İncelemeyi gizle':'Yanlışları gör';
+  };
+}
+
+renderStart();
+</script>
+</body>
+</html>
